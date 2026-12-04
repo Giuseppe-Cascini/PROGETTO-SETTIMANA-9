@@ -8,8 +8,8 @@ import ListaCommenti from './ListaCommenti'
 class Comments extends Component {
     state = {
         comments: [],
-        isLoading: false, // lo spinner parte invisibile
-        errore: null, // null = nessun errore; altrimenti il messaggio
+        isLoading: false, 
+        errore: null, 
     }
 
     componentDidMount() {
@@ -17,12 +17,10 @@ class Comments extends Component {
     }
 
     componentWillUnmount() {
-        // il componente sparisce: annulliamo la richiesta ancora in corso
         this.controller?.abort()
     }
 
     fetchComments = async () => {
-        // Senza token l'API risponde 401: lo diciamo subito, con un messaggio chiaro
         if (!COMMENTS_TOKEN) {
             this.setState({ errore: 'manca VITE_API_TOKEN nel file .env (poi riavvia npm run dev)' })
             return
@@ -41,10 +39,8 @@ class Comments extends Component {
             const comments = await response.json()
             this.setState({ comments })
         } catch (err) {
-            // AbortError non è un errore da mostrare: l'abbiamo chiesto noi
             if (err.name !== 'AbortError') this.setState({ errore: err.message })
         } finally {
-            // una sola volta, qualunque sia l'esito (se la richiesta è ancora quella attuale)
             if (!controller.signal.aborted) this.setState({ isLoading: false })
         }
     }
@@ -73,7 +69,6 @@ class Comments extends Component {
         return (
             <div>
                 {this.state.errore && <ErrorAlert message={this.state.errore} />}
-                {/* onCommentAdded / onDelete: funzioni passate come props (le riprendiamo in W10-D1) */}
                 <AddComments
                     imdbID={this.props.imdbID}
                     onCommentAdded={this.fetchComments}

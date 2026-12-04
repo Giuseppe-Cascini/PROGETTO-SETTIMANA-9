@@ -5,6 +5,7 @@ import Footer from './components/fixedComponents/Footer'
 import Genres from './components/Genres'
 import MovieGallery from './components/MovieGallery'
 import { Component } from 'react'
+import { Container } from 'react-bootstrap'
 
 
 class App extends Component {
@@ -23,7 +24,7 @@ class App extends Component {
         return (
             <>
                 <Header onSearch={this.handleSearch} />
-
+                <Container fluid as= "main">
                 <Genres />
 
                 {this.state.searchQuery ? (
@@ -38,7 +39,7 @@ class App extends Component {
                         <MovieGallery saga="Star Wars" />
                     </>
                 )}
-
+                </Container>
                 <Footer />
             </>
         )

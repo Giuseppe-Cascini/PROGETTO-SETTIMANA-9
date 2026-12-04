@@ -7,8 +7,8 @@ const EMPTY = { comment: '', rate: '1' }
 class AddComment extends Component {
     state = {
         comment: { ...EMPTY },
-        esito: null, // null | 'ok' | messaggio di errore
-        isSending: false, // true durante la POST: evita invii doppi
+        esito: null, 
+        isSending: false, 
     }
 
     handleChange = (e) => {
@@ -19,15 +19,9 @@ class AddComment extends Component {
     sendComment = async (e) => {
         e.preventDefault()
         this.setState({ isSending: true, esito: null })
-        console.log({
-            comment: this.state.comment.comment,
-            rate: Number(this.state.comment.rate),
-            elementId: this.props.imdbID
-        });
         try {
             const response = await fetch(COMMENTS_URL, {
                 method: 'POST',
-                // elementId si aggiunge al momento dell'invio: è sempre il libro attuale
                 headers: { 'Content-Type': 'application/json', ...authHeaders() },
                 body: JSON.stringify({
                     comment: this.state.comment.comment,
