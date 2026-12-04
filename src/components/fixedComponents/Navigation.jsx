@@ -1,7 +1,17 @@
 import { Container, Navbar, Nav, Form} from "react-bootstrap";
 import { FaBell, FaUser } from "react-icons/fa";
 
-function Navigation() {
+function Navigation(props) {
+const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const query = formData.get("search").trim();
+
+    console.log("Ricerca:", query);
+
+    props.onSearch(query);
+}
     return (
         <Navbar bg="dark" data-bs-theme="dark">
         <Container fluid>
@@ -14,9 +24,10 @@ function Navigation() {
             <Nav.Link href="#myList">My List</Nav.Link>
           </Nav>
             <div className="d-flex justify-content-end align-items-center gap-3">
-              <Form>
+              <Form onSubmit={handleSubmit}>
                 <Form.Control
                 type="search"
+                name="search"
                 placeholder="Cerca e premi invio"
                 size="sm"
                 className="bg-dark text-white "

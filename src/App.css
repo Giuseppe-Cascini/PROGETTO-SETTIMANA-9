@@ -2,3 +2,12 @@ body {
     background-color: #141414;
     color: white;
 }
+.movie {
+    cursor: pointer;
+    transition: trasfform 0.3s ease;
+}
+.movie:hover {
+    transform: scale(1.03);
+    position: relative;
+    z-index: 1000;
+}

@@ -1,10 +1,10 @@
 import Navigation from "./Navigation";
 
-const Header = () => {
+const Header = (props) => {
     return (
-        <header className="bg-dark text-light mb-4">
+        <header className="bg-dark text-light mb-4 sticky-top">
           
-            <Navigation/>
+            <Navigation onSearch={props.onSearch}/>
 
         </header>
     )
